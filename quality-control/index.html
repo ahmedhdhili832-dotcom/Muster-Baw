@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="MUSTER Q — Quality Control System for automotive wire harness manufacturing">
+  <title>MUSTER Q | Quality Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="MUSTER Q accueil">
+        <span class="brand-mark">MQ</span><span><b>MUSTER Q</b><small>QUALITY INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-ico">▦</span> Dashboard</button>
+        <button class="nav-link" data-page="inspections"><span class="nav-ico">☑</span> Inspections</button>
+        <button class="nav-link" data-page="drawing"><span class="nav-ico">⌕</span> Drawing Assistant <em class="nav-tag">AI</em></button>
+        <button class="nav-link" data-page="defects"><span class="nav-ico">⚑</span> Defect Management</button>
+        <button class="nav-link" data-page="ncr"><span class="nav-ico">▤</span> Non-Conformities</button>
+        <button class="nav-link" data-page="capa"><span class="nav-ico">↗</span> 8D / CAPA</button>
+        <button class="nav-link" data-page="fmea"><span class="nav-ico">◈</span> FMEA</button>
+        <button class="nav-link" data-page="controlplan"><span class="nav-ico">≡</span> Control Plan</button>
+      </nav>
+      <div class="side-label side-label-second">ANALYSIS & CONTROL</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-page="quality"><span class="nav-ico">◉</span> Quality Analytics</button>
+        <button class="nav-link" data-page="references"><span class="nav-ico">▣</span> Standards Library</button>
+        <button class="nav-link" data-page="reports"><span class="nav-ico">▥</span> Reports & Exports</button>
+        <button class="nav-link" data-page="settings"><span class="nav-ico">⚙</span> Settings & Data</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="pulse"></span><span><b>Local workspace</b><small>Data stored on this device</small></span></div>
+        <div class="side-version">MUSTER Q · QC MVP 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+        <div class="crumb"><span>SEBN WORKSPACE</span><i>/</i><b id="pageCrumb">Dashboard</b></div>
+        <div class="top-actions">
+          <span class="privacy-pill"><span>●</span> LOCAL DATA</span>
+          <button class="icon-btn" id="quickSearchBtn" title="Recherche rapide">⌕</button>
+          <button class="avatar" title="Quality Inspector">QC</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="hero-row">
+            <div><div class="eyebrow">AUTOMOTIVE WIRE HARNESS · QUALITY CONTROL</div><h1>Quality overview</h1><p class="subhead">Pilotez les inspections, suivez les défauts et retrouvez rapidement les informations techniques du Drawing.</p></div>
+            <div class="hero-actions"><button class="btn btn-quiet" data-go="drawing">⌕ Ask a Drawing</button><button class="btn btn-primary" data-go="inspections">＋ New inspection</button></div>
+          </div>
+          <div class="stats-grid" id="dashboardStats"></div>
+          <div class="dashboard-columns">
+            <article class="panel"><div class="panel-head"><div><h2>Quality activity</h2><p>Dernières inspections enregistrées</p></div><button class="text-btn" data-go="inspections">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Inspection</th><th>Product / Harness</th><th>Result</th><th>Date</th></tr></thead><tbody id="recentInspections"></tbody></table></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Open defects</h2><p>Priorités à traiter</p></div><button class="text-btn" data-go="defects">Manage →</button></div><div id="priorityDefects" class="priority-list"></div></article>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="drawing"><span class="quick-icon blue">⌕</span><b>Find a wire</b><small>Search number, branch, pin, length or section</small></button>
+            <button class="quick-card" data-go="inspections"><span class="quick-icon green">☑</span><b>Start inspection</b><small>Visual, dimensional, connector, crimp and test</small></button>
+            <button class="quick-card" data-go="defects"><span class="quick-icon amber">⚑</span><b>Record a defect</b><small>Create a traceable defect record</small></button>
+            <button class="quick-card" data-go="reports"><span class="quick-icon violet">▥</span><b>Build a report</b><small>Export inspection and defect data</small></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-inspections">
+          <div class="page-title"><div><div class="eyebrow">CONTROL EXECUTION</div><h1>Inspections</h1><p>Créer une inspection traçable avec checklist par famille de contrôle.</p></div><span class="page-chip">QC / CHECKLIST</span></div>
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-head"><div><h2>New inspection</h2><p>Renseigner le produit, l'ordre et le contexte.</p></div><span class="panel-icon">☑</span></div>
+              <form id="inspectionForm" class="form">
+                <div class="form-grid">
+                  <label>Harness / Product reference<input name="product" required placeholder="Ex. Harness reference"></label>
+                  <label>Part number<input name="part" placeholder="Part number"></label>
+                  <label>Production order / Lot<input name="lot" placeholder="Lot / Order"></label>
+                  <label>Line / Zone<input name="line" placeholder="Line / Workstation"></label>
+                  <label>Shift<select name="shift"><option>06:00–14:00</option><option>14:00–22:00</option><option>22:00–06:00</option><option>08:00–16:30</option></select></label>
+                  <label>Inspector<input name="inspector" placeholder="Inspector ID / Name"></label>
+                  <label>Drawing revision<input name="revision" placeholder="Rev. / Index"></label>
+                  <label>Inspection type<select name="type"><option>In-process</option><option>Incoming</option><option>Final</option><option>Electrical test</option><option>Audit</option></select></label>
+                </div>
+                <div class="section-label">INSPECTION CHECKLIST</div>
+                <div id="inspectionChecklist" class="checklist"></div>
+                <label>General notes<textarea name="notes" rows="3" placeholder="Observations, measurements, reference used…"></textarea></label>
+                <div class="form-actions"><button class="btn btn-primary" type="submit">Save inspection →</button><span class="hint">Toute valeur non vérifiée reste à confirmer.</span></div>
+              </form>
+            </article>
+            <article class="panel"><div class="panel-head"><div><h2>Inspection history</h2><p>Historique local du poste</p></div></div><div id="inspectionHistory" class="stack-list"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-drawing">
+          <div class="page-title"><div><div class="eyebrow">TECHNICAL DOCUMENT INTELLIGENCE</div><h1>Drawing Assistant</h1><p>Importer un PDF ou prendre une photo, indexer les textes lisibles et retrouver les références avec leur page source.</p></div><span class="page-chip ai-chip">VISION / SEARCH</span></div>
+          <div class="drawing-layout">
+            <div class="drawing-main">
+              <article class="panel upload-panel">
+                <div class="upload-zone" id="drawingDrop">
+                  <div class="upload-symbol">↑</div><h2>Import a technical drawing</h2><p>PDF multi-pages, JPG, PNG ou photo prise directement depuis le téléphone.</p>
+                  <div class="upload-actions"><label class="btn btn-primary" for="drawingFile">Choose PDF / image<input id="drawingFile" type="file" accept="application/pdf,image/*" hidden></label><label class="btn btn-quiet" for="cameraFile">▣ Camera scan<input id="cameraFile" type="file" accept="image/*" capture="environment" hidden></label></div>
+                  <small>Traitement local dans le navigateur. Ne pas charger de document SEBN sans autorisation.</small>
+                </div>
+                <div id="drawingStatus" class="status-line">No drawing loaded.</div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><div><h2>Ask the drawing</h2><p>Wire number, branch, connector, pin, length, section…</p></div><span class="panel-icon">⌕</span></div>
+                <form id="drawingSearchForm" class="search-form">
+                  <input id="drawingQuestion" placeholder="Ex. Wire 1250, Branch B, Connector X125 pin 3…" autocomplete="off">
+                  <button class="btn btn-primary" type="submit">Search</button>
+                  <button class="icon-btn" id="voiceQuestion" type="button" title="Question vocale">🎙</button>
+                </form>
+                <div class="search-tools"><button class="text-btn" data-query="Wire number">Wire number</button><button class="text-btn" data-query="Branch">Branch</button><button class="text-btn" data-query="Connector">Connector</button><button class="text-btn" data-query="Section mm2">Section</button><button class="text-btn" data-query="Length mm">Length</button></div>
+                <div id="drawingAnswer" class="answer-box empty-state">Import a drawing, then search its extracted information.</div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><div><h2>Technical index</h2><p>Wire, connector and pin records linked to the active drawing.</p></div><button id="addTechnicalRecord" class="btn btn-quiet btn-sm">＋ Add record</button></div>
+                <div class="table-wrap"><table><thead><tr><th>Type</th><th>Reference</th><th>Details</th><th>Source</th><th>Status</th></tr></thead><tbody id="technicalRecords"></tbody></table></div>
+              </article>
+            </div>
+            <aside class="drawing-side">
+              <article class="panel preview-panel"><div class="panel-head"><div><h2>Drawing preview</h2><p id="previewName">No file selected</p></div><button id="clearDrawing" class="text-btn">Clear</button></div><div id="drawingPreview" class="preview-canvas"><div class="preview-placeholder">Drawing preview appears here</div></div><div id="pageControls" class="page-controls" hidden><button id="prevPdfPage" class="btn btn-quiet btn-sm">←</button><span id="pdfPageLabel">Page 1 / 1</span><button id="nextPdfPage" class="btn btn-quiet btn-sm">→</button></div></article>
+              <article class="panel"><div class="panel-head"><div><h2>Extracted document</h2><p id="extractMeta">0 pages indexed</p></div></div><div id="extractPreview" class="extract-preview">Extracted text will appear here.</div></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-defects">
+          <div class="page-title"><div><div class="eyebrow">NON-CONFORMITY CAPTURE</div><h1>Defect management</h1><p>Enregistrer le défaut, sa localisation, la preuve et les actions de confinement.</p></div><span class="page-chip">TRACEABILITY</span></div>
+          <div class="two-col">
+            <article class="panel"><div class="panel-head"><div><h2>Record a defect</h2><p>Créer une fiche structurée.</p></div></div>
+              <form id="defectForm" class="form"><div class="form-grid">
+                <label>Defect category<select name="category"><option>Wrong wire</option><option>Wrong pin / cavity</option><option>Missing wire</option><option>Wrong routing</option><option>Wrong connector</option><option>Crimping defect</option><option>Insulation damage</option><option>Missing clip / retainer</option><option>Label / marking</option><option>Electrical failure</option><option>Other</option></select></label>
+                <label>Severity<select name="severity"><option>Minor</option><option selected>Major</option><option>Critical</option></select></label>
+                <label>Harness / Part reference<input name="product" required placeholder="Product reference"></label>
+                <label>Wire / Connector / Location<input name="location" placeholder="Wire ID, connector, station…"></label>
+                <label>Lot / Production order<input name="lot" placeholder="Lot / Order"></label>
+                <label>Quantity affected<input name="quantity" type="number" min="1" value="1"></label>
+                <label>Detection point<select name="detectedAt"><option>Incoming</option><option>Production</option><option>Final inspection</option><option>Electrical test</option><option>Customer</option></select></label>
+                <label>Owner<input name="owner" placeholder="Responsible person / team"></label>
+              </div><label>Defect description<textarea name="description" required rows="3" placeholder="Describe observed facts. Avoid assumptions."></textarea></label>
+              <label>Immediate containment<textarea name="containment" rows="2" placeholder="Stop / isolate / identify / sort…"></textarea></label>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Create defect record →</button></div></form>
+            </article>
+            <article class="panel"><div class="panel-head"><div><h2>Defect register</h2><p id="defectCount">0 records</p></div><select id="defectFilter" class="compact-select"><option value="All">All status</option><option>Open</option><option>Contained</option><option>Closed</option></select></div><div id="defectRegister" class="stack-list"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-ncr">
+          <div class="page-title"><div><div class="eyebrow">FORMAL QUALITY RECORD</div><h1>Non-conformities</h1><p>Registre des NCR avec numéro, statut, responsabilité et lien vers le défaut.</p></div><span class="page-chip">NCR REGISTER</span></div>
+          <article class="panel"><div class="panel-head"><div><h2>NCR register</h2><p>Les NCR sont générées depuis les fiches défaut.</p></div><button class="btn btn-primary" id="refreshNcr">Refresh register</button></div><div class="table-wrap"><table><thead><tr><th>NCR ID</th><th>Defect</th><th>Product</th><th>Severity</th><th>Owner</th><th>Status</th><th>Created</th></tr></thead><tbody id="ncrTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-capa">
+          <div class="page-title"><div><div class="eyebrow">PROBLEM SOLVING</div><h1>8D / CAPA</h1><p>Documenter le traitement d'un problème, de l'équipe jusqu'à la vérification d'efficacité.</p></div><span class="page-chip">CORRECTIVE ACTION</span></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><h2>8D problem-solving record</h2><p>Créer une démarche structurée.</p></div></div>
+            <form id="capaForm" class="form"><label>Linked defect / NCR<select id="capaDefect" name="defectId"></select></label><label>Problem statement<textarea name="problem" required rows="2" placeholder="What happened? Where? When? How many?"></textarea></label>
+              <div class="form-grid"><label>D1 · Team<input name="team" placeholder="Members / roles"></label><label>D2 · Problem owner<input name="owner" placeholder="Owner"></label></div>
+              <label>D3 · Containment<textarea name="d3" rows="2" placeholder="Temporary actions and verification"></textarea></label>
+              <label>D4 · Root cause<textarea name="d4" rows="2" placeholder="Evidence-based root cause analysis"></textarea></label>
+              <label>D5/D6 · Corrective action & validation<textarea name="d56" rows="2" placeholder="Action, responsible, due date, effectiveness evidence"></textarea></label>
+              <label>D7/D8 · Prevention & closure<textarea name="d78" rows="2" placeholder="Systemic prevention and team recognition"></textarea></label>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Save 8D / CAPA →</button></div>
+            </form>
+          </article><article class="panel"><div class="panel-head"><div><h2>Action register</h2><p>Suivi des dossiers 8D / CAPA.</p></div></div><div id="capaRegister" class="stack-list"></div></article></div>
+        </section>
+
+        <section class="page" id="page-fmea">
+          <div class="page-title"><div><div class="eyebrow">RISK PREVENTION</div><h1>FMEA</h1><p>Enregistrer les risques potentiels et prioriser les actions de prévention.</p></div><span class="page-chip">RISK ANALYSIS</span></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><h2>New risk item</h2><p>Scoring 1–10 selon la méthode approuvée.</p></div></div><form id="fmeaForm" class="form">
+            <label>Process step<input name="step" required placeholder="Ex. Terminal crimping"></label><label>Potential failure mode<input name="failure" required placeholder="Ex. Under-crimp"></label><label>Potential effect<input name="effect" placeholder="Effect on next process / customer"></label><label>Potential cause<input name="cause" placeholder="Potential cause"></label>
+            <div class="form-grid"><label>Severity (1–10)<input name="severity" type="number" min="1" max="10" value="5" required></label><label>Occurrence (1–10)<input name="occurrence" type="number" min="1" max="10" value="3" required></label><label>Detection (1–10)<input name="detection" type="number" min="1" max="10" value="4" required></label></div>
+            <label>Prevention / action<textarea name="action" rows="2" placeholder="Recommended prevention or detection action"></textarea></label><div class="form-actions"><button class="btn btn-primary" type="submit">Add FMEA item →</button></div>
+          </form></article><article class="panel"><div class="panel-head"><div><h2>Risk register</h2><p>RPN = S × O × D (screening indicator only).</p></div></div><div class="table-wrap"><table><thead><tr><th>Process / Failure</th><th>S</th><th>O</th><th>D</th><th>RPN</th></tr></thead><tbody id="fmeaTable"></tbody></table></div></article></div>
+        </section>
+
+        <section class="page" id="page-controlplan">
+          <div class="page-title"><div><div class="eyebrow">STANDARDIZED CONTROL</div><h1>Control Plan</h1><p>Planifier le contrôle, la méthode, la fréquence et la réaction prévue.</p></div><span class="page-chip">CONTROL PLAN</span></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><h2>Add control point</h2><p>À aligner avec le Control Plan officiel.</p></div></div><form id="controlForm" class="form"><div class="form-grid"><label>Process / Station<input name="process" required placeholder="Station / process"></label><label>Characteristic<input name="characteristic" required placeholder="Wire section, pin, length…"></label><label>Specification / source<input name="spec" placeholder="Drawing / spec / rev"></label><label>Control method<input name="method" placeholder="Visual / gauge / tester"></label><label>Frequency<input name="frequency" placeholder="Per piece / per lot…"></label><label>Responsible<input name="owner" placeholder="Role / name"></label></div><label>Reaction plan<textarea name="reaction" rows="2" placeholder="Action if result is not conforming"></textarea></label><div class="form-actions"><button class="btn btn-primary" type="submit">Add control point →</button></div></form></article><article class="panel"><div class="panel-head"><div><h2>Control plan register</h2><p>Locally maintained working copy.</p></div></div><div class="table-wrap"><table><thead><tr><th>Process</th><th>Characteristic</th><th>Method</th><th>Frequency</th><th>Owner</th></tr></thead><tbody id="controlTable"></tbody></table></div></article></div>
+        </section>
+
+        <section class="page" id="page-quality">
+          <div class="page-title"><div><div class="eyebrow">PERFORMANCE & TRENDS</div><h1>Quality analytics</h1><p>Indicateurs calculés à partir des données saisies dans cet espace local.</p></div><span class="page-chip">LIVE METRICS</span></div>
+          <div class="stats-grid" id="qualityStats"></div><div class="dashboard-columns"><article class="panel"><div class="panel-head"><div><h2>Defects by category</h2><p>Nombre de défauts par famille</p></div></div><div id="defectBars" class="bar-list"></div></article><article class="panel"><div class="panel-head"><div><h2>Inspection outcomes</h2><p>OK / NOK / To review</p></div></div><div id="outcomeBars" class="bar-list"></div></article></div>
+          <p class="notice">PPM, FPY and defect rates are indicative until denominator rules, sampling rules and official production quantities are configured. This local demo does not connect to SAP or MES.</p>
+        </section>
+
+        <section class="page" id="page-references">
+          <div class="page-title"><div><div class="eyebrow">CONTROLLED KNOWLEDGE</div><h1>Standards library</h1><p>Références générales à vérifier avec les versions officielles et les instructions applicables.</p></div><span class="page-chip">REFERENCE ONLY</span></div>
+          <div class="reference-grid" id="referenceGrid"></div>
+          <p class="notice">Les références affichées sont des repères documentaires, pas des critères d'acceptation. Les spécifications client, Drawing approuvé, Control Plan et procédures internes priment. Vérifier éditions, licences et applicabilité avant toute décision qualité.</p>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-title"><div><div class="eyebrow">DOCUMENTATION & TRACEABILITY</div><h1>Reports & exports</h1><p>Exporter les données locales pour analyse, revue ou archivage autorisé.</p></div><span class="page-chip">EXPORT CENTER</span></div>
+          <div class="export-grid"><button class="export-card" id="exportInspections"><b>⇩ Inspections CSV</b><small>Checklist, product, lot, outcomes</small></button><button class="export-card" id="exportDefects"><b>⇩ Defects CSV</b><small>Defect register and statuses</small></button><button class="export-card" id="exportAll"><b>⇩ Full backup JSON</b><small>Export all local workspace data</small></button><button class="export-card" id="printReport"><b>▤ Print quality report</b><small>Open browser print / PDF</small></button></div>
+          <article class="panel"><div class="panel-head"><div><h2>Audit trail</h2><p>Recent actions in this browser workspace</p></div></div><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody id="auditTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-title"><div><div class="eyebrow">WORKSPACE CONFIGURATION</div><h1>Settings & data</h1><p>Paramètres de l'espace local, sauvegarde et confidentialité.</p></div><span class="page-chip">DEVICE STORAGE</span></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><h2>Workspace profile</h2><p>Local metadata only.</p></div></div><form id="settingsForm" class="form"><label>Workspace name<input name="workspace" placeholder="Quality Control"></label><label>Site / Plant<input name="site" placeholder="Plant / site"></label><label>Default inspector<input name="inspector" placeholder="Inspector"></label><label>Default line / zone<input name="line" placeholder="Line / zone"></label><div class="form-actions"><button class="btn btn-primary" type="submit">Save settings</button></div></form></article><article class="panel"><div class="panel-head"><div><h2>Data management</h2><p>Keep a controlled backup. Data is not synced across devices.</p></div></div><div class="data-actions"><button class="btn btn-quiet" id="settingsBackup">Download backup JSON</button><label class="btn btn-quiet" for="restoreFile">Restore backup JSON<input id="restoreFile" type="file" accept="application/json" hidden></label><button class="btn btn-danger" id="clearWorkspace">Delete local workspace data</button></div><div class="notice danger-note">Ne pas utiliser de données sensibles ou de documents SEBN réels sans autorisation écrite. Cette version locale n'a ni authentification d'entreprise, ni chiffrement serveur, ni sauvegarde centralisée.</div></article></div>
+        </section>
+      </div>
+      <footer class="footer"><span>MUSTER Q · Quality Control System</span><span>Decision support only · Human approval required</span></footer>
+    </main>
+  </div>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
